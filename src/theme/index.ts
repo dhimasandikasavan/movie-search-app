@@ -1,4 +1,4 @@
-export const colors = {
+const lightColors = {
   primary: '#032541',
   secondary: '#01B4E4',
   accent: '#90CEA1',
@@ -19,6 +19,27 @@ export const colors = {
   skeleton: '#E5E7EB',
 };
 
+const darkColors = {
+  primary: '#032541',
+  secondary: '#01B4E4',
+  accent: '#90CEA1',
+  background: '#121212',
+  surface: '#1E1E2E',
+  card: '#1E1E2E',
+  text: {
+    primary: '#F0F0F0',
+    secondary: '#9CA3AF',
+    inverse: '#FFFFFF',
+    link: '#01B4E4',
+  },
+  border: '#2C2C3E',
+  error: '#EF4444',
+  success: '#22C55E',
+  warning: '#F59E0B',
+  rating: '#F59E0B',
+  skeleton: '#2C2C3E',
+};
+
 export const spacing = {
   xs: 4,
   sm: 8,
@@ -29,38 +50,38 @@ export const spacing = {
   xxxl: 32,
 };
 
-export const typography = {
+const createTypography = (c: typeof lightColors) => ({
   heading: {
     fontSize: 24,
     fontWeight: '700' as const,
     lineHeight: 32,
-    color: colors.text.primary,
+    color: c.text.primary,
   },
   subheading: {
     fontSize: 18,
     fontWeight: '600' as const,
     lineHeight: 24,
-    color: colors.text.primary,
+    color: c.text.primary,
   },
   body: {
     fontSize: 14,
     fontWeight: '400' as const,
     lineHeight: 20,
-    color: colors.text.primary,
+    color: c.text.primary,
   },
   caption: {
     fontSize: 12,
     fontWeight: '400' as const,
     lineHeight: 16,
-    color: colors.text.secondary,
+    color: c.text.secondary,
   },
   label: {
     fontSize: 14,
     fontWeight: '500' as const,
     lineHeight: 20,
-    color: colors.text.secondary,
+    color: c.text.secondary,
   },
-};
+});
 
 export const borderRadius = {
   sm: 4,
@@ -80,13 +101,17 @@ export const shadows = {
   },
 };
 
-const theme = {
-  colors,
+const createTheme = (c: typeof lightColors) => ({
+  colors: c,
   spacing,
-  typography,
+  typography: createTypography(c),
   borderRadius,
   shadows,
-};
+});
 
-export type Theme = typeof theme;
-export default theme;
+export const lightTheme = createTheme(lightColors);
+export const darkTheme = createTheme(darkColors);
+
+export type Theme = typeof lightTheme;
+
+export default lightTheme;

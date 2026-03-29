@@ -24,3 +24,38 @@ export interface PaginatedResponse<T> {
   total_pages: number;
   total_results: number;
 }
+
+export interface MovieDetail extends Movie {
+  genres: Genre[];
+  runtime: number | null;
+  tagline: string | null;
+  budget: number;
+  revenue: number;
+  status: string;
+}
+
+export interface CastMember {
+  id: number;
+  name: string;
+  character: string;
+  profile_path: string | null;
+  order: number;
+}
+
+export interface CreditsResponse {
+  id: number;
+  cast: CastMember[];
+}
+
+export interface Review {
+  id: string;
+  author: string;
+  content: string;
+  created_at: string;
+  author_details: {
+    rating: number | null;
+    avatar_path: string | null;
+  };
+}
+
+

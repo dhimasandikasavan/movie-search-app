@@ -5,7 +5,6 @@ import {NavigationContainer} from '@react-navigation/native';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import RootNavigator from './src/navigation/RootNavigator';
-import theme from './src/theme';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,7 +24,7 @@ const App: React.FC = () => {
           <NavigationContainer>
             <StatusBar
               barStyle="light-content"
-              backgroundColor={theme.colors.primary}
+              backgroundColor="#032541"
             />
             <RootNavigator />
           </NavigationContainer>

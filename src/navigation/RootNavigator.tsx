@@ -2,7 +2,7 @@ import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import TabNavigator from './TabNavigator';
 import DetailScreen from '../screens/DetailScreen';
-import theme from '../theme';
+import useTheme from '../hooks/useTheme';
 
 export type RootStackParamList = {
   Tabs: undefined;
@@ -12,6 +12,7 @@ export type RootStackParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const RootNavigator: React.FC = () => {
+  const theme = useTheme();
   return (
     <Stack.Navigator
       screenOptions={{

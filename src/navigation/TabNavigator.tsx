@@ -1,10 +1,12 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import Icon from 'react-native-vector-icons/Ionicons';
 import HomeScreen from '../screens/HomeScreen';
 import SearchScreen from '../screens/SearchScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import SettingsScreen from '../screens/SettingsScreen';
-import theme from '../theme';
+import useAppStore from '../stores/useAppStore';
+import useTheme from '../hooks/useTheme';
 
 export type TabParamList = {
   Home: undefined;
@@ -16,6 +18,9 @@ export type TabParamList = {
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const TabNavigator: React.FC = () => {
+  const theme = useTheme();
+  const favoritesCount = useAppStore(state => state.favorites.length);
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -39,6 +44,9 @@ const TabNavigator: React.FC = () => {
         options={{
           title: 'Popular',
           tabBarLabel: 'Home',
+          tabBarIcon: ({color, size, focused}) => (
+            <Icon name={focused ? 'home' : 'home-outline'} size={size} color={color} />
+          ),
         }}
       />
       <Tab.Screen
@@ -46,6 +54,9 @@ const TabNavigator: React.FC = () => {
         component={SearchScreen}
         options={{
           title: 'Search',
+          tabBarIcon: ({color, size, focused}) => (
+            <Icon name={focused ? 'search' : 'search-outline'} size={size} color={color} />
+          ),
         }}
       />
       <Tab.Screen
@@ -53,6 +64,10 @@ const TabNavigator: React.FC = () => {
         component={FavoritesScreen}
         options={{
           title: 'Favorites',
+          tabBarBadge: favoritesCount > 0 ? favoritesCount : undefined,
+          tabBarIcon: ({color, size, focused}) => (
+            <Icon name={focused ? 'heart' : 'heart-outline'} size={size} color={color} />
+          ),
         }}
       />
       <Tab.Screen
@@ -60,6 +75,9 @@ const TabNavigator: React.FC = () => {
         component={SettingsScreen}
         options={{
           title: 'Settings',
+          tabBarIcon: ({color, size, focused}) => (
+            <Icon name={focused ? 'settings' : 'settings-outline'} size={size} color={color} />
+          ),
         }}
       />
     </Tab.Navigator>
@@ -67,3 +85,4 @@ const TabNavigator: React.FC = () => {
 };
 
 export default TabNavigator;
+

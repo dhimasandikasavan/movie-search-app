@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import theme from '../theme';
+import useTheme from '../hooks/useTheme';
+import type {Theme} from '../theme';
 import type {Movie} from '../types/movie';
 
 interface MovieCardProps {
@@ -9,6 +10,8 @@ interface MovieCardProps {
 }
 
 const MovieCard: React.FC<MovieCardProps> = ({movie, onPress}) => {
+  const theme = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const posterUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w342${movie.poster_path}`
     : null;
@@ -36,7 +39,7 @@ const MovieCard: React.FC<MovieCardProps> = ({movie, onPress}) => {
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     backgroundColor: theme.colors.card,
